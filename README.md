@@ -40,7 +40,7 @@ dsh plugin --profile web add dsh-activity-bell
 
 装完重启 `web` profile；页面开着的话刷新一下即可。
 
-> 兼容性：dsh `0.3.0-rc.2` 起（含 0.3.x）。0.1.x / 0.2.x 请使用 `dsh-activity-bell@0.1.x`。
+> 兼容性：dsh `0.3.0-rc.1` 起（含 0.3.x）。0.1.x / 0.2.x 请使用 `dsh-activity-bell@0.1.x`。
 
 ### DSH 插件市场
 
