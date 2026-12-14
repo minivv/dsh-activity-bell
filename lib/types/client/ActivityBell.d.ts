@@ -1,8 +1,8 @@
 import type { ReactElement } from 'react';
-import type { PropsLocale, PropsRuntime } from '@deepseek-ai/dsh-client-ui-slots';
+import type { PropsLocale, PropsRuntime } from '@deepseek-ai/dsh-client-ui-slots/client';
 import type { SessionListState } from '@deepseek-ai/dsh-api-session-controller/client';
 import type { WorkspaceSnapshot } from '@deepseek-ai/dsh-api-workspace-controller/client';
-import type { SessionStatusSnapshot } from '@deepseek-ai/dsh-client-ui-session/client';
+import type { SessionStatusSnapshot } from '@deepseek-ai/dsh-client-ui-session-status/client';
 import type { SessionId } from '@deepseek-ai/dsh-session/types';
 /** Structural view of the observable snapshots this plugin subscribes to. */
 export interface SnapshotSource<T> {

@@ -10,11 +10,12 @@
  * @module dsh-activity-bell/client
  */
 import type { Context } from '@deepseek-ai/cordis'
-import type {} from '@deepseek-ai/dsh-client-ui-slots'
+import type {} from '@deepseek-ai/dsh-client-ui-slots/client'
 import type {} from '@deepseek-ai/dsh-client-ui-renderer/client'
 import type {} from '@deepseek-ai/dsh-client-ui-sidebar/client'
 import type {} from '@deepseek-ai/dsh-client-ui-workspace/client'
 import type {} from '@deepseek-ai/dsh-client-ui-session/client'
+import type {} from '@deepseek-ai/dsh-client-ui-session-status/client'
 import type { ISessions } from '@deepseek-ai/dsh-api-session-controller/client'
 import type { IWorkspaces } from '@deepseek-ai/dsh-api-workspace-controller/client'
 import type {} from '@deepseek-ai/dsh-client-locale/client'
@@ -28,7 +29,9 @@ import { injectStyles, removeStyles } from './styles.js'
 const NS = 'activity-bell'
 
 /** Services required before this plugin mounts. */
-export const inject = ['slots', 'locale', 'sessions', 'workspaces', 'uiSession', 'uiWorkspace']
+export const inject = [
+  'slots', 'locale', 'sessions', 'workspaces', 'uiSession', 'uiSession.sessionStatus', 'uiWorkspace',
+]
 
 /**
  * Mount the browser half.

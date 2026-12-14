@@ -8,11 +8,11 @@
  * fragile part of that choice: locating the header and the list seat, and
  * keeping the injected containers attached while React re-renders the region.
  *
- * Selectors match the CSS-module *local* names (`[class*="sectionHeader"]`
- * matches the emitted `hash_sectionHeader`). Local names are source-stable in
- * a way build hashes are not, and the header candidate is additionally
- * validated by the search control it must contain, so an unrelated section
- * header elsewhere in the shell can never be mistaken for this one.
+ * The workspace browser exposes stable `data-sidebar-*` markers on the header
+ * and list seat; the CSS-module local-name selectors (`[class*="sectionHeader"]`
+ * matches the emitted `hash_sectionHeader`) remain as a fallback. A class-name
+ * candidate is validated by the search control it must contain, so an unrelated
+ * section header elsewhere in the shell can never be mistaken for this one.
  *
  * @module dsh-activity-bell/client/anchors
  */
@@ -69,10 +69,10 @@ export function applyRowInset(host: HTMLElement, inset: RowInset | undefined): v
   host.style.setProperty('--ab-panel-pad-right', `${inset.inlineEnd}px`)
 }
 
-const HEADER_SELECTOR = '[class*="sectionHeader"]'
+const HEADER_SELECTOR = '[data-sidebar-workspace-header], [class*="sectionHeader"]'
 const SEARCH_SLOT_SELECTOR = '[class*="searchSlot"]'
 const ACTIONS_SELECTOR = '[class*="headerActions"]'
-const LIST_AREA_SELECTOR = '[class*="listArea"]'
+const LIST_AREA_SELECTOR = '[data-sidebar-list-area], [class*="listArea"]'
 const SEARCH_CONTROL_SELECTOR = 'button[aria-expanded]'
 
 /**
@@ -83,6 +83,7 @@ const SEARCH_CONTROL_SELECTOR = 'button[aria-expanded]'
  */
 export function findSidebarHeader(doc: Document): HTMLElement | undefined {
   for (const candidate of doc.querySelectorAll<HTMLElement>(HEADER_SELECTOR)) {
+    if (candidate.hasAttribute('data-sidebar-workspace-header')) return candidate
     if (candidate.querySelector(SEARCH_SLOT_SELECTOR) === null) continue
     if (candidate.querySelector(SEARCH_CONTROL_SELECTOR) === null) continue
     return candidate

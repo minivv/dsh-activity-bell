@@ -17,6 +17,7 @@ function sidebarDocument({ withSearch = true, withActions = true, withListArea =
   root.className = `${HASH}_root`
   const header = document.createElement('div')
   header.className = `${HASH}_sectionHeader`
+  header.setAttribute('data-sidebar-workspace-header', '')
   const label = document.createElement('span')
   label.className = `${HASH}_sectionLabel`
   label.textContent = 'Workspaces'
@@ -40,6 +41,7 @@ function sidebarDocument({ withSearch = true, withActions = true, withListArea =
   if (withListArea) {
     listArea = document.createElement('div')
     listArea.className = `${HASH}_listArea`
+    listArea.setAttribute('data-sidebar-list-area', '')
     const body = document.createElement('div')
     body.className = `${HASH}_treeBody`
     listArea.appendChild(body)
@@ -60,9 +62,34 @@ test('findSidebarHeader requires the search control', () => {
   dom.window.close()
 })
 
-test('findSidebarHeader ignores an unrelated section header', () => {
-  const { dom, document } = sidebarDocument({ withSearch: false })
+test('findSidebarHeader ignores a class-only section header without a search control', () => {
+  const { dom, document, header } = sidebarDocument({ withSearch: false })
+  header.removeAttribute('data-sidebar-workspace-header')
   assert.equal(findSidebarHeader(document), undefined)
+  dom.window.close()
+})
+
+test('findSidebarHeader trusts the stable workspace header marker over class names', () => {
+  const dom = new JSDOM('<!doctype html><html><body></body></html>')
+  const { document } = dom.window
+  const header = document.createElement('div')
+  header.className = 'unrelated_header'
+  header.setAttribute('data-sidebar-workspace-header', '')
+  const searchSlot = document.createElement('div')
+  searchSlot.className = 'bhn1Oq_searchSlot'
+  const button = document.createElement('button')
+  button.setAttribute('aria-expanded', 'false')
+  searchSlot.appendChild(button)
+  header.appendChild(searchSlot)
+  const listArea = document.createElement('div')
+  listArea.className = 'unrelated_list'
+  listArea.setAttribute('data-sidebar-list-area', '')
+  const root = document.createElement('div')
+  root.append(header, listArea)
+  document.body.appendChild(root)
+  const anchors = resolveSidebarAnchors(document)
+  assert.equal(anchors.header, header)
+  assert.equal(anchors.listArea, listArea)
   dom.window.close()
 })
 

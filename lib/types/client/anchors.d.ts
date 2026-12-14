@@ -8,11 +8,11 @@
  * fragile part of that choice: locating the header and the list seat, and
  * keeping the injected containers attached while React re-renders the region.
  *
- * Selectors match the CSS-module *local* names (`[class*="sectionHeader"]`
- * matches the emitted `hash_sectionHeader`). Local names are source-stable in
- * a way build hashes are not, and the header candidate is additionally
- * validated by the search control it must contain, so an unrelated section
- * header elsewhere in the shell can never be mistaken for this one.
+ * The workspace browser exposes stable `data-sidebar-*` markers on the header
+ * and list seat; the CSS-module local-name selectors (`[class*="sectionHeader"]`
+ * matches the emitted `hash_sectionHeader`) remain as a fallback. A class-name
+ * candidate is validated by the search control it must contain, so an unrelated
+ * section header elsewhere in the shell can never be mistaken for this one.
  *
  * @module dsh-activity-bell/client/anchors
  */

@@ -45,6 +45,7 @@ test('buildActivityGroups hides rows the browsing region hides', () => {
     session('keep'),
     session('blank', { blank: true }),
     session('sub', { origin: 'subagent' }),
+    session('side', { origin: 'side' }),
     session('archived'),
   ]
   const groups = buildActivityGroups(

@@ -7,7 +7,7 @@
  */
 import type { ActivityBellKey } from './locales.js'
 
-declare module '@deepseek-ai/dsh-client-ui-slots' {
+declare module '@deepseek-ai/dsh-client-ui-slots/client' {
   interface LocaleNamespaceMap {
     /** Activity bell, activity panel, and day-section copy. */
     'activity-bell': ActivityBellKey

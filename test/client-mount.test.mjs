@@ -30,7 +30,7 @@ globalThis.IntersectionObserver = class { observe() {} unobserve() {} disconnect
 
 const React = await import('react')
 const { createRoot } = await import('react-dom/client')
-const { apply } = await import('../.test-build/client/index.js')
+const { apply, inject } = await import('../.test-build/client/index.js')
 const { zh } = await import('../.test-build/client/locales.js')
 const { buildSidebar } = await import('./sidebar-fixture.mjs')
 
@@ -178,6 +178,7 @@ async function mount(element) {
 }
 
 test('the client half registers one sidebar foot action and injects the framework sources', () => {
+  assert.ok(inject.includes('uiSession.sessionStatus'), 'reads Session status through its injected service')
   const handle = fakeContext()
   const { ctx, disposers } = handle;
   const captured = () => handle.captured

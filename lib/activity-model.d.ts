@@ -17,8 +17,8 @@ export interface ActivitySession<Id extends string = string> {
     readonly displayTitle: string;
     /** Provisional New Session placeholder; it has no finished work to report. */
     readonly blank: boolean;
-    /** Coarse durable origin; subagent rows stay hidden from every browser surface. */
-    readonly origin?: 'subagent' | undefined;
+    /** Coarse durable origin; subagent and side rows stay hidden from every browser surface. */
+    readonly origin?: string | undefined;
     readonly cwd?: string | undefined;
     /** Latest durable update instant (epoch ms). */
     readonly updatedAt: number;

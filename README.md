@@ -40,7 +40,7 @@ dsh plugin --profile web add dsh-activity-bell
 
 装完重启 `web` profile；页面开着的话刷新一下即可。
 
-> 兼容性：dsh `0.1.x`（含 0.1.7-rc）与 `0.2.0-rc.1` 起的 0.2.x 都可以用。
+> 兼容性：dsh `0.3.0-rc.2` 起（含 0.3.x）。0.1.x / 0.2.x 请使用 `dsh-activity-bell@0.1.x`。
 
 ### DSH 插件市场
 
@@ -83,14 +83,14 @@ dsh plugin --profile web add /path/to/dsh-activity-bell
 ## 已知限制
 
 - **侧边栏折叠成 56px 轨道时看不到铃铛**：那个位置的角标已被官方的「桌面更新提示」占用，插件抢不过来，所以轨道模式下没有未读数。
-- **未读不跨刷新保存**：和官方一样，刷新页面后重新开始计数。
+- **未读提示**：框架记录的未读在页面刷新后仍保留（直到 Host 重启）；插件在本次页面运行期间额外观察到的完成计数不跨刷新保存。
 - 活动列表里提供置顶、归档、打开会话。重命名 / 分叉仍在原来的工作区列表里 —— 官方没有把这两个操作开放给其它插件。
 
 ## 开发
 
 ```sh
 npm install
-npm run verify   # typecheck + build + 35 个测试
+npm run verify   # typecheck + build + 36 个测试
 ```
 
 源码结构：

@@ -6,18 +6,21 @@
  * - `.module.css` files are imported by the published packages as real
  *   stylesheets, which node cannot load. Each one resolves to a proxy that
  *   answers any class lookup with the class's own name.
- * - `@deepseek-ai/dsh-client-ui-primitives` is a platform module in the browser
- *   (the shell's module table provides it, so the package declares no
- *   dependencies of its own); its ESM entry pulls heavy syntax highlighting the
- *   tests must not need. The double keeps the same surface for the three
- *   primitives this plugin renders.
+ * - `@deepseek-ai/dsh-client-ui-primitives/client` (and the package-root alias)
+ *   is a platform module in the browser (the shell's module table provides it,
+ *   so the package declares no dependencies of its own); its ESM entry pulls
+ *   heavy syntax highlighting the tests must not need. The double keeps the same
+ *   surface for the three primitives this plugin renders.
  */
 
-const PRIMITIVES = '@deepseek-ai/dsh-client-ui-primitives'
+const PRIMITIVES = new Set([
+  '@deepseek-ai/dsh-client-ui-primitives',
+  '@deepseek-ai/dsh-client-ui-primitives/client',
+])
 
 /** Redirect the platform-module import to the local double. */
 export async function resolve(specifier, context, nextResolve) {
-  if (specifier === PRIMITIVES) {
+  if (PRIMITIVES.has(specifier)) {
     return { url: new URL('./primitives-double.mjs', import.meta.url).href, format: 'module', shortCircuit: true }
   }
   return nextResolve(specifier, context)

@@ -3,7 +3,8 @@
  * anchors and the outside-press rule rely on: a sidebar column holding the
  * region, and inside the region a neighbouring plugin's tab strip next to the
  * browser root (section header: label, search slot with its control, action
- * cluster; list seat). Class names use the emitted `hash_localName` shape.
+ * cluster; list seat). Class names use the emitted `hash_localName` shape, and
+ * the stable `data-sidebar-*` markers from the real 0.3 shell are present too.
  */
 
 const HASH = 'bhn1Oq'
@@ -30,6 +31,7 @@ export function buildSidebar(document) {
   root.className = `${HASH}_root`
   const header = document.createElement('div')
   header.className = `${HASH}_sectionHeader`
+  header.setAttribute('data-sidebar-workspace-header', '')
   const label = document.createElement('span')
   label.className = `${HASH}_sectionLabel`
   label.textContent = '工作区'
@@ -44,6 +46,7 @@ export function buildSidebar(document) {
   header.append(label, searchSlot, actions)
   const listArea = document.createElement('div')
   listArea.className = `${HASH}_listArea`
+  listArea.setAttribute('data-sidebar-list-area', '')
   const list = document.createElement('div')
   list.className = `${HASH}_treeBody`
   listArea.appendChild(list)
