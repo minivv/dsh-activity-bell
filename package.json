@@ -1,6 +1,6 @@
 {
   "name": "dsh-activity-bell",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "description": "DSH Web 侧边栏活动铃铛：会话任务结束时显示角标，一键切换到「最近结束」会话列表。",
   "type": "module",
   "license": "MIT",
