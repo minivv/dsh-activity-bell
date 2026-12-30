@@ -158,6 +158,21 @@ test('buildActivityGroups caps rendered rows while the badge still counts them a
   assert.equal(countUnread(source), ACTIVITY_ROW_LIMIT + 25)
 })
 
+test('buildActivityGroups projects only the rows that survive the sorted cap', () => {
+  const titlesRead = []
+  const rows = ['older', 'b', 'a'].map(id => ({
+    ...session(id, { updatedAt: id === 'older' ? NOW - 1 : NOW }),
+    get displayTitle() {
+      titlesRead.push(id)
+      return id
+    },
+  }))
+  const source = inputs(rows)
+  const groups = buildActivityGroups(source, NOW, 1)
+  assert.deepEqual(groups[0].rows.map(row => row.id), ['a'])
+  assert.deepEqual(titlesRead, ['a'])
+})
+
 test('countUnread ignores rows the list cannot show', () => {
   const rows = [session('a'), session('blank', { blank: true }), session('archived')]
   const statuses = new Map(rows.map(row => [row.id, { running: false, completionUnread: true }]))

@@ -209,15 +209,28 @@ export function buildActivityGroups<Id extends string = string>(
   limit: number = ACTIVITY_ROW_LIMIT,
 ): ActivityGroup<Id>[] {
   const archived = new Set<string>(inputs.workspaces.archivedSessionIds)
-  const pinned = new Set<string>(inputs.workspaces.pinnedSessionIds ?? [])
-  const completedSince = inputs.completedSince
-  const folders = folderIndex(inputs.workspaces.items)
-  const candidates: ActivityRow<Id>[] = []
+  // Defer status, folder and local-calendar work until we know which rows will render.
+  const candidates: { id: Id; session: ActivitySession<Id> }[] = []
   for (const id of inputs.sessions.ids) {
     const session = inputs.sessions.byId[id]
     if (session === undefined || !visible(session, archived)) continue
+    candidates.push({ id, session })
+  }
+  candidates.sort((left, right) =>
+    (right.session.updatedAt - left.session.updatedAt)
+    || (left.id < right.id ? -1 : left.id > right.id ? 1 : 0))
+
+  const selected = candidates.slice(0, limit)
+  if (selected.length === 0) return []
+
+  const pinned = new Set<string>(inputs.workspaces.pinnedSessionIds ?? [])
+  const completedSince = inputs.completedSince
+  const folders = folderIndex(inputs.workspaces.items)
+  const groups: ActivityGroup<Id>[] = []
+  const byKey = new Map<string, ActivityGroup<Id> & { rows: ActivityRow<Id>[] }>()
+  for (const { id, session } of selected) {
     const status = inputs.statuses.get(id)
-    candidates.push({
+    const row: ActivityRow<Id> = {
       id,
       title: session.displayTitle,
       folder: folders.get(id) ?? pathBasename(session.cwd) ?? '',
@@ -228,15 +241,7 @@ export function buildActivityGroups<Id extends string = string>(
       pinned: pinned.has(id),
       current: (session.retainedBy?.mainView ?? 0) > 0,
       bucket: dayBucket(now, session.updatedAt),
-    })
-  }
-  candidates.sort((left, right) =>
-    (right.updatedAt - left.updatedAt)
-    || (left.id < right.id ? -1 : left.id > right.id ? 1 : 0))
-
-  const groups: ActivityGroup<Id>[] = []
-  const byKey = new Map<string, ActivityGroup<Id> & { rows: ActivityRow<Id>[] }>()
-  for (const row of candidates.slice(0, limit)) {
+    }
     const existing = byKey.get(row.bucket.key)
     if (existing !== undefined) {
       existing.rows.push(row)
